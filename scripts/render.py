@@ -1,10 +1,45 @@
 """수집된 CVE 데이터를 우리 형식의 Markdown으로 렌더링한다."""
+import sys
+import traceback
 from datetime import datetime, timezone
 
 MAX_REFERENCES = 8
 MIN_CVSS = 6.0
 HIGH_SEVERITY_MIN_CVSS = 8.0
 STUDY_BATCH_SIZE = 5
+
+
+def _coerce_str(value) -> str:
+    """A text field is assumed to be str|None everywhere in this file. When a
+    subagent's write script slips and stores a list (e.g. forgetting to join
+    multi-part text) this still degrades to readable output instead of
+    crashing string concatenation/join downstream - see the 2026-11-22
+    through 2026-11-29 incident (CVE-2026-114516/CVE-2026-24118 bypass_note
+    stored as a one-element list), which silently discarded 8 days of daily
+    collector output because this had no defense at all."""
+    if value is None:
+        return ""
+    if isinstance(value, list):
+        return " ".join(_coerce_str(v) for v in value)
+    return str(value)
+
+
+def _safe_row(build, entry: dict, *args, label: str = "row") -> str:
+    """Runs a per-entry row/section builder in isolation: one malformed entry
+    (a wrong field type render.py's str-only assumptions choke on, or
+    anything else unexpected) prints a warning and renders as a visible
+    marker instead of taking down the whole daily collect.py run, which
+    otherwise discards that day's real collection work right before the
+    final commit step - this is the second of two defenses added for the
+    incident _coerce_str's docstring describes; see also scripts/
+    lint_analysis.py, the write-time half of the fix."""
+    try:
+        return build(entry, *args)
+    except Exception as e:  # noqa: BLE001 - deliberately broad, see docstring
+        eid = entry.get("id", "?")
+        print(f"[render] WARNING: {label} failed for {eid}: {e!r}", file=sys.stderr)
+        traceback.print_exc(file=sys.stderr)
+        return f"| {eid} | ⚠️ render error: {e!r} - entry needs a manual look |"
 
 
 def _fmt_date(iso: str | None) -> str:
@@ -325,14 +360,14 @@ def render_analysis_index(entries: list[dict], stats: dict, reported: list[dict]
             patch = "불완전"
         else:
             patch = "—"
-        note = e.get("bypass_note") or ""
+        note = _coerce_str(e.get("bypass_note"))
         if e.get("already_known"):
             note = ("기존 CVE 커버 — " + note).strip(" —")
         # 아직 분석 전이면 bypass_note 가 비어 있다. 그때는 무엇에 대한 건인지가
         # 유일한 단서이므로 title/package 를 대신 보여준다 (GHSA 유입 건은 아카이브
         # 파일도 없어서 이게 없으면 식별자만 남는다).
         if not note:
-            bits = [b for b in (e.get("package"), e.get("title")) if b]
+            bits = [_coerce_str(b) for b in (e.get("package"), e.get("title")) if b]
             note = " — ".join(bits)
         note = note.replace("|", r"\|")[:110]   # 표 셀이 깨지지 않게 파이프 이스케이프
         bypass = mark.get(e.get("bypass"), e.get("bypass"))
@@ -346,7 +381,7 @@ def render_analysis_index(entries: list[dict], stats: dict, reported: list[dict]
     external = [e for e in entries if not e.get("in_archive")]
 
     lines += ["## 아카이브 수록분", "", "| CVE | CVSS | 검토 | 패치 | 우회 | 비고 |", "|---|---|---|---|---|---|"]
-    lines += [row(e, True) for e in archived]
+    lines += [_safe_row(row, e, True, label="analysis index row") for e in archived]
 
     if external:
         lines += [
@@ -358,7 +393,7 @@ def render_analysis_index(entries: list[dict], stats: dict, reported: list[dict]
             "| CVE | 검토 | 패치 | 우회 | 비고 |",
             "|---|---|---|---|---|",
         ]
-        lines += [row(e, False) for e in external]
+        lines += [_safe_row(row, e, False, label="analysis index row") for e in external]
 
     lines.append("")
     return "\n".join(lines)
@@ -416,16 +451,22 @@ def render_mechanism_index(entries: list[dict]) -> str:
         label = MECHANISM_LABELS.get(cls, cls)
         lines += [f"## {label}  ({len(rows)}건)", ""]
         for e in rows:
-            score = e.get("cvss_score")
-            head = f"### {e['id']}"
-            if score:
-                head += f"  {_severity_emoji(e.get('cvss_severity'))} {score}"
-            if e.get("in_archive"):
-                head += "  · 아카이브에 PoC 있음"
-            lines += [head, ""]
-            if e.get("title"):
-                lines += [f"*{e['title']}*", ""]
-            lines += [e["mechanism"], ""]
+            try:
+                score = e.get("cvss_score")
+                head = f"### {e['id']}"
+                if score:
+                    head += f"  {_severity_emoji(e.get('cvss_severity'))} {score}"
+                if e.get("in_archive"):
+                    head += "  · 아카이브에 PoC 있음"
+                lines += [head, ""]
+                if e.get("title"):
+                    lines += [f"*{_coerce_str(e['title'])}*", ""]
+                lines += [_coerce_str(e["mechanism"]), ""]
+            except Exception as exc:  # noqa: BLE001 - see _safe_row's docstring
+                print(f"[render] WARNING: mechanism entry failed for "
+                      f"{e.get('id', '?')}: {exc!r}", file=sys.stderr)
+                traceback.print_exc(file=sys.stderr)
+                lines += [f"### {e.get('id', '?')}  ⚠️ render error: {exc!r}", ""]
         lines.append("")
 
     no_mech = [e for e in entries if not e.get("mechanism")]

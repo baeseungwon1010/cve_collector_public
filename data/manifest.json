@@ -6184,6 +6184,16 @@
     "poc_source": "nvd_exploit_tag",
     "published": "2026-10-15T19:17:25.780"
   },
+  "CVE-2026-111183": {
+    "cvss_score": 9.8,
+    "cvss_severity": "CRITICAL",
+    "kev": false,
+    "origin": "fresh",
+    "poc_confirmed_date": "2026-11-29",
+    "poc_published_date": "2026-11-29",
+    "poc_source": "github_search",
+    "published": "2026-10-21T18:17:23.477"
+  },
   "CVE-2026-111214": {
     "cvss_score": 7.2,
     "cvss_severity": "HIGH",
