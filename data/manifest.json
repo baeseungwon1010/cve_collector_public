@@ -2767,7 +2767,7 @@
     "cvss_severity": "MEDIUM",
     "kev": false,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": "2026-08-23",
     "poc_source": "github_search",
     "published": "2026-08-24T20:16:40.560"
@@ -2867,7 +2867,7 @@
     "cvss_severity": "CRITICAL",
     "kev": false,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": "2026-09-29",
     "poc_source": "github_search",
     "published": "2026-08-18T18:17:25.047"
@@ -2877,7 +2877,7 @@
     "cvss_severity": "CRITICAL",
     "kev": false,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": "2026-09-29",
     "poc_source": "github_search",
     "published": "2026-08-18T18:17:26.013"
@@ -3670,7 +3670,7 @@
     "cvss_severity": "CRITICAL",
     "kev": false,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": "2025-04-04",
     "poc_source": "github_search",
     "published": "2025-04-01T08:15:15.283"
@@ -4400,7 +4400,7 @@
     "cvss_severity": "HIGH",
     "kev": false,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": "2026-11-23",
     "poc_source": "github_search",
     "published": "2026-11-19T19:17:16.410"
@@ -4410,7 +4410,7 @@
     "cvss_severity": "HIGH",
     "kev": false,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": "2026-11-23",
     "poc_source": "github_search",
     "published": "2026-11-19T19:17:16.583"
@@ -4447,7 +4447,7 @@
     "cvss_severity": "CRITICAL",
     "kev": true,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": "2026-11-25",
     "poc_source": "github_search",
     "published": "2026-10-28T17:17:25.830"
@@ -4619,7 +4619,7 @@
     "cvss_severity": "CRITICAL",
     "kev": false,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": "2026-11-22",
     "poc_source": "github_search",
     "published": "2026-11-19T20:17:13.897"
@@ -4647,7 +4647,7 @@
     "cvss_severity": "HIGH",
     "kev": false,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": "2026-11-23",
     "poc_source": "github_search",
     "published": "2026-11-19T19:17:17.127"
@@ -5611,7 +5611,7 @@
     "cvss_severity": "CRITICAL",
     "kev": false,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": "2026-11-24",
     "poc_source": "github_search",
     "published": "2026-11-17T07:17:23.257"
@@ -5621,7 +5621,7 @@
     "cvss_severity": "MEDIUM",
     "kev": false,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": "2026-11-09",
     "poc_source": "github_search",
     "published": "2026-10-22T18:17:26.897"
@@ -7000,7 +7000,7 @@
     "cvss_severity": "CRITICAL",
     "kev": false,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": "2026-11-24",
     "poc_source": "github_search",
     "published": "2026-10-22T19:17:44.133"
@@ -7019,7 +7019,7 @@
     "cvss_severity": "HIGH",
     "kev": false,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": "2026-11-22",
     "poc_source": "github_search",
     "published": "2026-11-16T21:17:20.683"
@@ -8499,7 +8499,7 @@
     "cvss_severity": "HIGH",
     "kev": false,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": null,
     "poc_source": "nvd_exploit_tag",
     "published": "2026-11-08T14:18:11.310"
@@ -8509,7 +8509,7 @@
     "cvss_severity": "CRITICAL",
     "kev": false,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": null,
     "poc_source": "nvd_exploit_tag",
     "published": "2026-11-08T14:18:11.487"
@@ -8519,7 +8519,7 @@
     "cvss_severity": "HIGH",
     "kev": false,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": null,
     "poc_source": "nvd_exploit_tag",
     "published": "2026-11-08T14:18:11.650"
@@ -8529,7 +8529,7 @@
     "cvss_severity": "HIGH",
     "kev": false,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": null,
     "poc_source": "nvd_exploit_tag",
     "published": "2026-11-08T14:18:11.803"
@@ -8539,7 +8539,7 @@
     "cvss_severity": "HIGH",
     "kev": false,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": null,
     "poc_source": "nvd_exploit_tag",
     "published": "2026-11-08T14:18:11.960"
@@ -8549,7 +8549,7 @@
     "cvss_severity": "MEDIUM",
     "kev": false,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": null,
     "poc_source": "nvd_exploit_tag",
     "published": "2026-11-08T14:18:12.110"
@@ -8568,7 +8568,7 @@
     "cvss_severity": "HIGH",
     "kev": false,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": null,
     "poc_source": "nvd_exploit_tag",
     "published": "2026-11-08T14:18:12.790"
@@ -8578,7 +8578,7 @@
     "cvss_severity": "MEDIUM",
     "kev": false,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": null,
     "poc_source": "nvd_exploit_tag",
     "published": "2026-11-08T14:18:12.943"
@@ -8588,7 +8588,7 @@
     "cvss_severity": "HIGH",
     "kev": false,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": null,
     "poc_source": "nvd_exploit_tag",
     "published": "2026-11-08T14:18:13.090"
@@ -8598,7 +8598,7 @@
     "cvss_severity": "HIGH",
     "kev": false,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": null,
     "poc_source": "nvd_exploit_tag",
     "published": "2026-11-08T14:18:13.240"
@@ -8608,7 +8608,7 @@
     "cvss_severity": "MEDIUM",
     "kev": false,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": null,
     "poc_source": "nvd_exploit_tag",
     "published": "2026-11-08T14:18:13.390"
@@ -8618,7 +8618,7 @@
     "cvss_severity": "HIGH",
     "kev": false,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": null,
     "poc_source": "nvd_exploit_tag",
     "published": "2026-11-08T14:18:13.550"
@@ -8628,7 +8628,7 @@
     "cvss_severity": "MEDIUM",
     "kev": false,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": null,
     "poc_source": "nvd_exploit_tag",
     "published": "2026-11-08T14:18:13.707"
@@ -8638,7 +8638,7 @@
     "cvss_severity": "HIGH",
     "kev": false,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": null,
     "poc_source": "nvd_exploit_tag",
     "published": "2026-11-08T14:18:13.853"
@@ -8648,7 +8648,7 @@
     "cvss_severity": "MEDIUM",
     "kev": false,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": null,
     "poc_source": "nvd_exploit_tag",
     "published": "2026-11-08T14:18:14.010"
@@ -9896,6 +9896,16 @@
     "poc_source": "github_search",
     "published": "2026-11-23T22:20:10.470"
   },
+  "CVE-2026-129863": {
+    "cvss_score": 6.5,
+    "cvss_severity": "MEDIUM",
+    "kev": false,
+    "origin": "fresh",
+    "poc_confirmed_date": "2026-11-29",
+    "poc_published_date": "2026-11-28",
+    "poc_source": "github_search",
+    "published": "2026-11-16T15:17:24.083"
+  },
   "CVE-2026-129987": {
     "cvss_score": 9.9,
     "cvss_severity": "CRITICAL",
@@ -10321,6 +10331,16 @@
     "poc_published_date": "2026-11-19",
     "poc_source": "github_search",
     "published": "2026-11-19T16:21:26.227"
+  },
+  "CVE-2026-133250": {
+    "cvss_score": 9.1,
+    "cvss_severity": "CRITICAL",
+    "kev": false,
+    "origin": "fresh",
+    "poc_confirmed_date": "2026-11-29",
+    "poc_published_date": "2026-11-28",
+    "poc_source": "github_search",
+    "published": "2026-11-21T17:16:40.293"
   },
   "CVE-2026-133274": {
     "cvss_score": 6.5,
@@ -11411,6 +11431,26 @@
     "poc_source": "github_search",
     "published": "2026-11-26T09:17:10.090"
   },
+  "CVE-2026-137907": {
+    "cvss_score": 7.8,
+    "cvss_severity": "HIGH",
+    "kev": false,
+    "origin": "fresh",
+    "poc_confirmed_date": "2026-11-29",
+    "poc_published_date": "2026-11-28",
+    "poc_source": "github_search",
+    "published": "2026-11-27T13:17:25.483"
+  },
+  "CVE-2026-137974": {
+    "cvss_score": 7.0,
+    "cvss_severity": "HIGH",
+    "kev": false,
+    "origin": "fresh",
+    "poc_confirmed_date": "2026-11-29",
+    "poc_published_date": "2026-11-28",
+    "poc_source": "github_search",
+    "published": "2026-11-27T21:17:14.770"
+  },
   "CVE-2026-14266": {
     "cvss_score": 7.0,
     "cvss_severity": "HIGH",
@@ -11716,6 +11756,16 @@
     "poc_published_date": "2026-08-20",
     "poc_source": "github_search",
     "published": "2026-08-19T19:17:11.980"
+  },
+  "CVE-2026-18322": {
+    "cvss_score": 8.8,
+    "cvss_severity": "HIGH",
+    "kev": false,
+    "origin": "fresh",
+    "poc_confirmed_date": "2026-11-29",
+    "poc_published_date": "2026-11-28",
+    "poc_source": "github_search",
+    "published": "2026-08-05T06:16:37.330"
   },
   "CVE-2026-18351": {
     "cvss_score": 9.8,
@@ -17946,7 +17996,7 @@
     "cvss_severity": "MEDIUM",
     "kev": false,
     "origin": "fresh",
-    "poc_confirmed_date": "2026-11-28",
+    "poc_confirmed_date": "2026-11-29",
     "poc_published_date": null,
     "poc_source": "nvd_exploit_tag",
     "published": "2026-10-06T01:16:36.280"
