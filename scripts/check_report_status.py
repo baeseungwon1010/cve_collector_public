@@ -30,13 +30,25 @@ def gh_api(path):
         return None
 
 
-def find_ghsa_id(owner, repo):
+def find_ghsa_id(owner, repo, already_claimed):
     """Return (ghsa_id, None) if exactly one self-authored advisory exists in
-    this repo, else (None, [candidates]) -- never guess among several."""
+    this repo *after excluding GHSA IDs another tracked entry already claims
+    via its own report_id/ghsa_id*, else (None, [candidates]) -- never guess
+    among several. Without the exclusion, two different entries for the same
+    repo that both lack an explicit report_id would silently both resolve to
+    the same single advisory, misattributing one entry's vendor response to
+    the other (found 2026-12-07: a SiYuan rejection got misattributed this
+    way; regressed 2026-12-08 because the exclusion set was built only from
+    this run's still-open targets -- once the first entry reached a terminal
+    report_status and dropped out of `targets`, its claim stopped being
+    excluded and the same misattribution happened again. already_claimed
+    must now be built from every entry in the whole file, not just this
+    run's targets, so a terminal entry's claim is excluded forever)."""
     advisories = gh_api(f"repos/{owner}/{repo}/security-advisories")
     if not advisories:
         return None, []
     mine = [adv for adv in advisories if (adv.get("author") or {}).get("login") == "baeseungwon1010"]
+    mine = [adv for adv in mine if adv["ghsa_id"] not in already_claimed]
     if len(mine) == 1:
         return mine[0]["ghsa_id"], None
     return None, mine
@@ -67,13 +79,20 @@ def main():
         print("No submitted/triaged GHSA-channel reports found.")
         return
 
+    already_claimed = set()
+    for v in data.values():
+        channel = v.get("report_channel") or ""
+        explicit = v.get("report_id") or v.get("ghsa_id") or ""
+        gm = GHSA_ID_RE.search(explicit) or GHSA_ID_RE.search(channel)
+        if gm:
+            already_claimed.add(gm.group(0))
+
     for key, v in targets:
         channel = v.get("report_channel") or ""
-        ghsa_id = v.get("report_id") or v.get("ghsa_id")
-        gm = GHSA_ID_RE.search(ghsa_id or "") or GHSA_ID_RE.search(channel)
-        if gm:
-            ghsa_id = gm.group(0)
-        m = REPO_RE.search(channel)
+        raw_id = v.get("report_id") or v.get("ghsa_id") or ""
+        gm = GHSA_ID_RE.search(raw_id) or GHSA_ID_RE.search(channel)
+        ghsa_id = gm.group(0) if gm else None
+        m = REPO_RE.search(channel) or REPO_RE.search(raw_id)
         owner_repo = f"{m.group(1)}/{m.group(2)}" if m else None
 
         print(f"=== {key} ===")
@@ -86,7 +105,7 @@ def main():
 
         owner, repo = owner_repo.split("/")
         if not ghsa_id:
-            ghsa_id, candidates = find_ghsa_id(owner, repo)
+            ghsa_id, candidates = find_ghsa_id(owner, repo, already_claimed)
             if not ghsa_id:
                 if candidates:
                     print(f"  [ambiguous] {len(candidates)} self-authored advisories in {owner_repo}, store report_id explicitly to disambiguate:")
