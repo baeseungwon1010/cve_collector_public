@@ -11762,6 +11762,16 @@
     "poc_source": "github_search",
     "published": "2026-09-24T19:17:13.080"
   },
+  "CVE-2026-132519": {
+    "cvss_score": 8.8,
+    "cvss_severity": "HIGH",
+    "kev": false,
+    "origin": "fresh",
+    "poc_confirmed_date": "2026-12-28",
+    "poc_published_date": "2026-12-26",
+    "poc_source": "github_search",
+    "published": "2026-12-14T22:18:35.760"
+  },
   "CVE-2026-132566": {
     "cvss_score": 9.8,
     "cvss_severity": "CRITICAL",
@@ -14301,6 +14311,16 @@
     "poc_source": "github_search",
     "published": "2026-12-07T09:18:45.063"
   },
+  "CVE-2026-142202": {
+    "cvss_score": 8.3,
+    "cvss_severity": "HIGH",
+    "kev": false,
+    "origin": "fresh",
+    "poc_confirmed_date": "2026-12-28",
+    "poc_published_date": "2026-12-27",
+    "poc_source": "github_search",
+    "published": "2026-12-02T17:17:41.913"
+  },
   "CVE-2026-142383": {
     "cvss_score": 9.8,
     "cvss_severity": "CRITICAL",
@@ -14685,6 +14705,16 @@
     "poc_source": "github_search",
     "published": "2026-12-14T22:18:54.673"
   },
+  "CVE-2026-145420": {
+    "cvss_score": 7.1,
+    "cvss_severity": "HIGH",
+    "kev": false,
+    "origin": "fresh",
+    "poc_confirmed_date": "2026-12-28",
+    "poc_published_date": "2026-12-27",
+    "poc_source": "github_search",
+    "published": "2026-12-14T22:18:55.943"
+  },
   "CVE-2026-145459": {
     "cvss_score": 7.0,
     "cvss_severity": "HIGH",
@@ -14844,6 +14874,16 @@
     "poc_published_date": "2026-12-07",
     "poc_source": "github_search",
     "published": "2026-12-06T01:18:30.943"
+  },
+  "CVE-2026-145683": {
+    "cvss_score": 9.9,
+    "cvss_severity": "CRITICAL",
+    "kev": false,
+    "origin": "fresh",
+    "poc_confirmed_date": "2026-12-28",
+    "poc_published_date": "2026-12-27",
+    "poc_source": "github_search",
+    "published": "2026-12-16T15:17:57.960"
   },
   "CVE-2026-145693": {
     "cvss_score": 9.3,
@@ -17230,6 +17270,86 @@
     "poc_published_date": "2026-12-27",
     "poc_source": "github_search",
     "published": "2026-12-26T22:18:41.457"
+  },
+  "CVE-2026-160567": {
+    "cvss_score": 9.1,
+    "cvss_severity": "CRITICAL",
+    "kev": false,
+    "origin": "fresh",
+    "poc_confirmed_date": "2026-12-28",
+    "poc_published_date": "2026-12-27",
+    "poc_source": "github_search",
+    "published": "2026-12-27T14:19:44.177"
+  },
+  "CVE-2026-160569": {
+    "cvss_score": 8.8,
+    "cvss_severity": "HIGH",
+    "kev": false,
+    "origin": "fresh",
+    "poc_confirmed_date": "2026-12-28",
+    "poc_published_date": "2026-12-27",
+    "poc_source": "github_search",
+    "published": "2026-12-27T14:19:44.580"
+  },
+  "CVE-2026-160577": {
+    "cvss_score": 8.8,
+    "cvss_severity": "HIGH",
+    "kev": false,
+    "origin": "fresh",
+    "poc_confirmed_date": "2026-12-28",
+    "poc_published_date": "2026-12-27",
+    "poc_source": "github_search",
+    "published": "2026-12-27T14:19:50.847"
+  },
+  "CVE-2026-160584": {
+    "cvss_score": 7.5,
+    "cvss_severity": "HIGH",
+    "kev": false,
+    "origin": "fresh",
+    "poc_confirmed_date": "2026-12-28",
+    "poc_published_date": "2026-12-27",
+    "poc_source": "github_search",
+    "published": "2026-12-27T14:19:52.240"
+  },
+  "CVE-2026-160639": {
+    "cvss_score": 9.0,
+    "cvss_severity": "CRITICAL",
+    "kev": false,
+    "origin": "fresh",
+    "poc_confirmed_date": "2026-12-28",
+    "poc_published_date": "2026-12-28",
+    "poc_source": "github_search",
+    "published": "2026-12-28T00:19:12.723"
+  },
+  "CVE-2026-160651": {
+    "cvss_score": 10.0,
+    "cvss_severity": "CRITICAL",
+    "kev": false,
+    "origin": "fresh",
+    "poc_confirmed_date": "2026-12-28",
+    "poc_published_date": "2026-12-28",
+    "poc_source": "github_search",
+    "published": "2026-12-28T02:19:19.840"
+  },
+  "CVE-2026-160661": {
+    "cvss_score": 7.3,
+    "cvss_severity": "HIGH",
+    "kev": false,
+    "origin": "fresh",
+    "poc_confirmed_date": "2026-12-28",
+    "poc_published_date": "2026-12-28",
+    "poc_source": "github_search",
+    "published": "2026-12-28T02:19:21.767"
+  },
+  "CVE-2026-160662": {
+    "cvss_score": 7.2,
+    "cvss_severity": "HIGH",
+    "kev": false,
+    "origin": "fresh",
+    "poc_confirmed_date": "2026-12-28",
+    "poc_published_date": "2026-12-28",
+    "poc_source": "github_search",
+    "published": "2026-12-28T02:19:22.003"
   },
   "CVE-2026-16265": {
     "cvss_score": 6.5,
